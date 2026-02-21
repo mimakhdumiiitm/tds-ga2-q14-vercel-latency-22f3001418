@@ -128,8 +128,9 @@ async def analyze_latency(request: Request):
             "breaches": breaches,
         }
 
+        # --- Return the response ---
     return JSONResponse(
-        content=result,
+        content={"regions": result},
         headers={
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
